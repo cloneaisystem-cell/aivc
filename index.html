@@ -845,7 +845,7 @@ footer a{color:var(--ink-2)}
   // ?v=end (ad B, cut at 0:48): the monitor plays the rest of the film at once, from 0:47
   if(q.get('v')==='end'){
     var hv=document.querySelector('.monitor video'), hd=document.querySelectorAll('.monitor .hd span');
-    hd[0].textContent='ENDING · 0:47–2:22'; hd[1].textContent='1.6M VIEWS';
+    hd[0].textContent='ENDING · 1:34'; hd[1].textContent='1.6M VIEWS';
     hv.removeAttribute('loop'); hv.setAttribute('aria-label','The ending of One More Sun, from 0:47');
     hv.poster='media/end-poster-v2.jpg'; hv.src='media/ending.mp4';
     hv.addEventListener('error',function(){ if(!hv.dataset.retry){ hv.dataset.retry=1; hv.load(); } });
