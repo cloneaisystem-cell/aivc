@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One More Sun: see how it was made · AI Virality Creators</title>
+<meta name="claude:search" content="Landing page for an online community that teaches AI filmmaking, built around a short animated film. Laid out like a video edit suite: dark graphite panels, a film timeline with a yellow playhead and a running timecode. Visitors watch clips, see one scene taken apart step by step, read the offer and guarantees, and click to start a free trial.">
+<meta name="description" content="One More Sun is a short animated film made with AI. Get its full breakdown, shot by shot, and step-by-step lessons to make a film of your own. Free for 7 days.">
+<meta property="og:title" content="You watched it. Now see how it was made.">
+<meta property="og:description" content="The full breakdown of One More Sun, and lessons to make a film of your own. Free for 7 days.">
+<meta property="og:image" content="https://cloneaisystem-cell.github.io/aivc/media/film-poster.jpg">
+<meta property="og:url" content="https://cloneaisystem-cell.github.io/aivc/">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#111215">
+<link rel="icon" href="media/sun-256.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/jetbrainsmono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px;scrollbar-color:#3A3E46 #111215}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:root{
+  --bg:#111215;--panel:#17191D;--panel-2:#1D2025;--line:#2A2D34;--line-2:#383C44;
+  --ink:#EDEBE6;--ink-2:#A7A9B0;--ink-3:#868993;
+  --sun:#F6C915;--sun-ink:#1A1402;--door:#9B2F24;--door-ink:#EE8A79;
+  --wrap:1320px;--pad:40px;--r:3px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:800;text-wrap:balance}
+::selection{background:var(--sun);color:var(--sun-ink)}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:2px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sun);color:var(--sun-ink);padding:10px 14px;z-index:100}
+.skip:focus{left:8px}
+
+/* display type: condensed caps, like a title card */
+.disp{font-stretch:68%;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.9}
+h1.disp{font-size:clamp(48px,5.5vw,100px)}
+h2.disp{font-size:clamp(40px,4.7vw,80px)}
+.y{color:var(--sun)}
+h3{font-size:22px;line-height:1.2;font-stretch:92%;font-weight:750;letter-spacing:-.005em}
+.lead{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:46ch}
+.body p+p{margin-top:16px}
+.body p{color:var(--ink-2);max-width:62ch}
+.body b{color:var(--ink);font-weight:650}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--sun);color:var(--sun-ink);font:700 18px/1 Archivo,sans-serif;font-stretch:100%;padding:19px 26px;border-radius:var(--r);text-decoration:none;transition:transform .25s var(--ease),background .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover{background:#FFD630}
+.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-sm{font-size:15px;padding:11px 16px;gap:8px}
+.btn-sm svg{width:15px;height:15px}
+.terms{font-size:14px;line-height:1.5;color:var(--ink-2);max-width:38ch}
+.terms b{color:var(--ink);font-weight:650}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
+.watch{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:6px 0;color:var(--ink);font:600 16px Archivo,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:6px;transition:text-decoration-color .2s}
+.watch:hover{text-decoration-color:var(--sun)}
+.watch svg{width:14px;height:14px;color:var(--sun)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(17,18,21,.96);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:26px;height:26px}
+.brand span{font-stretch:72%;font-weight:800;font-size:19px;letter-spacing:.02em;text-transform:uppercase}
+.tcode{display:flex;gap:10px;align-items:center;color:var(--ink-3)}
+.tcode b{color:var(--ink);font-weight:500}
+.tcode i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--door)}
+
+/* ===== hero ===== */
+body.v-end .monitor .hd span:first-child{color:var(--sun)}
+.h-end,body.v-end .h-all{display:none}
+body.v-end .h-end{display:block}
+/* the film's last frame: the only thing to do next */
+.endc{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:rgba(10,10,12,.9)}
+.endc.show{display:flex}
+.endc img{width:74px;height:74px}
+.endc b{font:800 34px/.95 Archivo,sans-serif;font-stretch:68%;text-transform:uppercase;max-width:11ch}
+.endc small{font-size:13.5px;line-height:1.45;color:var(--ink-2);max-width:30ch}
+.endc button{background:none;border:0;color:var(--ink-2);font:500 15px/1 Archivo,sans-serif;padding:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* privacy choice */
+.cc{position:fixed;left:16px;bottom:16px;z-index:70;width:min(420px,calc(100% - 32px));background:var(--panel-2);border:1px solid var(--line-2);border-radius:var(--r);padding:16px 18px;display:none;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.cc.show{display:block}
+.cc p{font-size:14px;line-height:1.45;color:var(--ink-2)}
+.cc a{color:var(--ink)}
+.cc div{display:flex;gap:10px;margin-top:12px}
+.cc button{flex:1;background:transparent;border:1px solid var(--ink-3);color:var(--ink);font:650 15px/1 Archivo,sans-serif;padding:13px 10px;border-radius:var(--r);cursor:pointer}
+.cc button:hover{border-color:var(--sun)}
+footer .lk{background:none;border:0;padding:0;color:var(--ink-2);font:inherit;text-decoration:underline;cursor:pointer}
+.hero{padding-top:62px;min-height:100svh;display:flex;flex-direction:column}
+.hero .top{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center;padding-top:28px;padding-bottom:28px}
+.hero h1{max-width:16ch}
+.hero .lead{margin-top:24px}
+.hero .act{margin-top:30px}
+.hero .terms{margin-top:14px}
+.hero .meta{display:flex;align-items:center;gap:10px;margin-bottom:22px;color:var(--ink-2)}
+.hero .meta svg{width:14px;height:14px;color:var(--sun)}
+.monitor{justify-self:end;width:min(100%,calc(min(54svh,520px) * 9 / 16 + 2px))}
+.monitor .hd{display:flex;justify-content:space-between;padding:0 0 8px;color:var(--ink-3)}
+.monitor .scr{position:relative;aspect-ratio:9/16;background:#000 center/cover;border:1px solid var(--line);overflow:hidden}
+.monitor video{width:100%;height:100%;object-fit:cover}
+.monitor .play{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(17,18,21,.82);border:1px solid var(--line-2);color:var(--ink);padding:8px 11px;border-radius:2px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:12px}
+.monitor .play svg{width:10px;height:10px;color:var(--sun)}
+.monitor .play:hover{border-color:var(--sun)}
+
+/* timeline */
+.tl{border-top:1px solid var(--line);background:var(--panel);position:relative;padding:12px 0 16px;overflow:hidden}
+.tl .hd{display:flex;justify-content:space-between;color:var(--ink-3);margin-bottom:10px}
+.tl .row{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px}
+.tl .lab{color:var(--ink-3)}
+.clips{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}
+.clips img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:2px;opacity:.55;transition:opacity .3s,outline-color .3s;outline:2px solid transparent;outline-offset:1px}
+.clips img.on{opacity:1;outline-color:var(--sun)}
+.audio{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;margin-top:6px}
+.audio i{height:7px;border-radius:2px;background:#2A332E}
+.audio i.w{background:var(--door);height:7px}
+.ph{position:absolute;top:34px;bottom:8px;width:2px;background:var(--sun);left:0;transition:left .5s var(--ease);pointer-events:none}
+.ph::before{content:"";position:absolute;top:-9px;left:-6px;border:7px solid transparent;border-top-color:var(--sun)}
+.clips img{animation:clipin .6s var(--ease) backwards}
+@keyframes clipin{from{opacity:0;transform:translateY(10px)}}
+
+/* ruler between sections */
+.ruler{height:22px;border-top:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12px) top/100% 6px no-repeat,repeating-linear-gradient(90deg,var(--line-2) 0 1px,transparent 1px 120px) top/100% 11px no-repeat}
+.ruler .wrap{display:flex;justify-content:space-between;color:var(--ink-3);padding-top:6px}
+
+.sec{padding:120px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px 64px;align-items:end;margin-bottom:56px}
+.sec-head .lead{justify-self:end}
+
+/* ===== 2 · holds for 33 ===== */
+.holds .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}
+.faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.faces figure{margin:0}
+.faces img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:2px}
+.faces figcaption{margin-top:8px;color:var(--ink-3)}
+.faces-note{margin-top:14px;color:var(--ink-2);font-size:15px}
+.spec{margin:40px 0 0;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:1fr auto;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.spec dt{color:var(--ink-2)}
+.spec dd{margin:0;font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--ink)}
+
+/* ===== 3 · anatomy ===== */
+.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}
+.steps .step{min-height:74vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-top:1px solid var(--line)}
+.steps .step:first-child{border-top:0}
+.step .mk{display:flex;align-items:center;gap:12px;color:var(--ink-3);margin-bottom:16px}
+.step .mk b{color:var(--sun-ink);background:var(--sun);padding:3px 7px;border-radius:2px;font-weight:500;opacity:.6;transition:opacity .3s}
+.step.on .mk b{opacity:1}
+.step h3{font-size:30px;font-stretch:80%;text-transform:uppercase;font-weight:800;line-height:1.02;max-width:20ch}
+.step p{margin-top:16px;color:var(--ink-2);max-width:48ch}
+.step blockquote{margin:22px 0 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:16px;max-width:48ch}
+.step .m{display:none}
+.stage{position:sticky;top:96px;height:calc(100vh - 140px);max-height:760px}
+.stage .hd{display:flex;justify-content:space-between;color:var(--ink-3);padding-bottom:8px}
+.stage .hd b{color:var(--ink);font-weight:500}
+.frame{position:relative;height:calc(100% - 26px);background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:28px;opacity:0;transform:scale(1.015);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.layer.on{opacity:1;transform:none}
+.layer img,.layer video{max-height:100%;object-fit:contain}
+.layer.full{padding:0}
+.layer.full video{height:100%;width:auto}
+.sheets{display:flex;flex-direction:column;gap:14px;width:100%}
+.sheets img{width:100%;border-radius:2px}
+.rule{font-stretch:70%;font-weight:800;text-transform:uppercase;font-size:clamp(34px,3.4vw,54px);line-height:.95;text-align:center;max-width:14ch}
+.rule small{display:block;margin-top:18px;font:400 12px 'JetBrains Mono',monospace;text-transform:none;color:var(--ink-3);letter-spacing:.02em}
+.code{width:100%;font:400 13.5px/1.7 'JetBrains Mono',monospace;color:#C9CBD1;white-space:pre-wrap;background:#0C0D0F;border:1px solid var(--line);padding:20px}
+.code .bar{display:flex;justify-content:space-between;color:var(--ink-3);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;white-space:normal}
+.code .k{color:var(--sun)}
+.code .c{color:var(--door-ink)}
+.anat-end{margin-top:72px;padding-top:40px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.anat-end p{font-size:20px;color:var(--ink);max-width:52ch}
+
+/* ===== 4 · story ===== */
+.story .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.story .body{margin-top:30px}
+.story .body p{font-size:19px}
+.sign{display:flex;align-items:center;gap:12px;margin-top:28px}
+.sign img{width:36px;height:36px}
+.sign span{display:flex;flex-direction:column;line-height:1.3;color:var(--ink-3);font-size:14px}
+.sign b{color:var(--ink);font-size:16px}
+.story .pic{position:relative}
+.story .pic img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.story .pic .tag{position:absolute;left:12px;top:12px;background:rgba(17,18,21,.86);padding:6px 9px;color:var(--ink-2)}
+
+/* ===== 5 · members ===== */
+.members{background:var(--panel)}
+.mem{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:64px;align-items:center}
+.mem .shot{position:relative;max-width:360px}
+.mem .shot img{width:100%;aspect-ratio:9/14;object-fit:cover;object-position:top;border:1px solid var(--line)}
+.mem .shot .tag{position:absolute;left:10px;bottom:10px;background:rgba(17,18,21,.88);padding:6px 9px;color:var(--ink-2)}
+.log{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.log .d{color:var(--ink-3);padding-top:4px}
+.log q{display:block;font-size:20px;color:var(--ink)}
+.log p{color:var(--ink-2)}
+.log q+p,.log p+p{margin-top:6px}
+.who{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.who b{font-size:22px;font-stretch:92%}
+.who span{color:var(--ink-3)}
+.review{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;align-items:start;padding-top:40px;border-top:1px solid var(--line)}
+.stars{display:flex;gap:3px;color:var(--sun)}
+.stars svg{width:18px;height:18px}
+.review blockquote{margin:0;font-stretch:74%;font-weight:800;text-transform:uppercase;font-size:clamp(28px,2.8vw,42px);line-height:1}
+.review cite{display:block;margin-top:14px;font-style:normal;color:var(--ink-3)}
+.ledger{margin-top:48px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.02em;color:var(--ink-2);line-height:1.9}
+.ledger b{color:var(--ink);font-weight:500}
+.ledger i{font-style:normal;color:var(--ink-3);margin:0 8px}
+
+/* ===== 6 · classroom (bins) ===== */
+.bins{border-top:1px solid var(--line)}
+.bin{display:grid;grid-template-columns:200px minmax(0,1fr) 110px;gap:28px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.bin img{width:200px;aspect-ratio:760/391;object-fit:cover;transition:transform .5s var(--ease)}
+.bin:hover img{transform:scale(1.025)}
+.bin .imgw{overflow:hidden;border-radius:2px}
+.bin h3{font-size:22px}
+.bin p{margin-top:6px;color:var(--ink-2);max-width:62ch}
+.bin .n{color:var(--ink-2);text-align:right}
+.bin.feat{grid-template-columns:320px minmax(0,1fr) 110px;padding:26px 0}
+.bin.feat img{width:320px}
+.bin.feat h3{font-size:30px;font-stretch:78%;text-transform:uppercase}
+.bin .pill{display:inline-block;margin-top:12px;background:var(--sun);color:var(--sun-ink);padding:4px 8px;border-radius:2px}
+.extras{margin-top:40px;border-top:1px solid var(--line)}
+.extras div{display:grid;grid-template-columns:240px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.extras h3{font-size:18px}
+.extras p{color:var(--ink-2);font-size:16px}
+@media (max-width:820px){.extras div{grid-template-columns:1fr;gap:4px}}
+.mid-cta{margin-top:64px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
+
+/* ===== 7 · how-to ===== */
+.howto .grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:72px;align-items:center}
+.vid{position:relative;max-width:380px;aspect-ratio:9/16;border:1px solid var(--line);background:#000 center/cover}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .big{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;background:var(--sun);color:var(--sun-ink);cursor:pointer;display:grid;place-items:center;transition:transform .3s var(--ease)}
+.vid .big:hover{transform:scale(1.06)}
+.vid .big svg{width:22px;height:22px;margin-left:4px}
+.steps5{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--line)}
+.steps5 li{display:grid;grid-template-columns:56px 1fr;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.steps5 li span{color:var(--ink-3);padding-top:3px}
+
+/* ===== 8 · keep / cut ===== */
+.kc{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.kc>div{padding:34px 40px 10px 0}
+.kc>div+div{border-left:1px solid var(--line);padding-left:40px}
+.kc .t{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.kc .t b{font-stretch:70%;font-weight:800;font-size:34px;text-transform:uppercase;line-height:1}
+.kc .t i{width:12px;height:12px;border-radius:2px;background:var(--sun)}
+.kc .cut .t i{background:var(--door)}
+.kc ul{list-style:none;margin:0;padding:0}
+.kc li{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
+.kc li:last-child{border-bottom:0}
+.kc li svg{width:18px;height:18px;margin-top:4px}
+.kc .cut li{color:var(--ink-2)}
+
+/* ===== 9 · offer ===== */
+.offer .box{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border:1px solid var(--line-2);background:var(--panel)}
+.offer .l{padding:48px}
+.offer .r{padding:48px;border-left:1px solid var(--line-2);background:var(--panel-2);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.stack{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line)}
+.stack li{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.stack li b{color:var(--ink);font-weight:650}
+.stack svg{width:20px;height:20px;margin-top:3px}
+.free{font-stretch:66%;font-weight:800;text-transform:uppercase;font-size:clamp(56px,6vw,96px);line-height:.86}
+.offer .then{margin-top:14px;font-size:18px;color:var(--ink-2)}
+.offer .then b{color:var(--ink)}
+.offer .btn{margin-top:28px}
+.offer .fine{margin-top:18px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.offer .tools{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3);align-self:stretch}
+
+/* ===== 10 · guarantees ===== */
+.guar .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px}
+.g1{border:1px solid var(--line-2);padding:40px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start}
+.g1 .big{font-stretch:62%;font-weight:800;font-size:120px;line-height:.8;color:var(--sun)}
+.g1 .big small{display:block;font-size:22px;letter-spacing:.04em;margin-top:8px;color:var(--ink)}
+.g1 h3{font-size:26px}
+.g1 p{margin-top:12px;color:var(--ink-2)}
+.g2{border:1px solid var(--line);padding:32px;background:var(--panel)}
+.g2 h3{font-size:20px}
+.g2 ol{margin:14px 0 0;padding-left:20px;color:var(--ink-2);font-size:15.5px}
+.g2 li+li{margin-top:8px}
+.g2 p{margin-top:14px;font-size:14px;color:var(--ink-3)}
+
+/* ===== 11 · faq ===== */
+.faq .grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:64px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:19px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:#fff}
+.faq summary i{flex:0 0 14px;height:14px;position:relative;margin-top:6px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;inset:6px 0 auto;height:2px;background:var(--sun);transition:transform .3s var(--ease)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq details p{padding:0 40px 22px 0;color:var(--ink-2);max-width:68ch}
+
+/* ===== 12 · final ===== */
+.final{position:relative;padding:140px 0 120px;overflow:hidden;border-top:1px solid var(--line)}
+.final .bgimg{position:absolute;right:0;top:0;bottom:0;width:46%;background:url(media/frames/f27.webp) center 30%/cover;opacity:.5;-webkit-mask:linear-gradient(90deg,transparent,#000 60%);mask:linear-gradient(90deg,transparent,#000 60%)}
+.final .wrap{position:relative}
+.final h2{max-width:13ch}
+.final .lead{margin-top:22px}
+.final .act{margin-top:34px}
+.final .terms{margin-top:14px}
+.ps{margin-top:56px;max-width:58ch;color:var(--ink-2);padding-top:22px;border-top:1px solid var(--line)}
+.ps b{color:var(--ink)}
+.fade{margin-top:64px;color:var(--ink-3);letter-spacing:.2em}
+
+footer{border-top:1px solid var(--line);padding:28px 0 110px;color:var(--ink-3);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+footer a{color:var(--ink-2)}
+
+.mbar{display:none}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(5,6,8,.94);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal video{max-height:92vh;max-width:100%;aspect-ratio:9/16;background:#000}
+.modal .x{z-index:2;position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.modal .x svg{width:16px;height:16px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media (max-width:1100px){
+  .hero .top{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}
+  .bin.feat{grid-template-columns:240px minmax(0,1fr) 90px}.bin.feat img{width:240px}
+  .bin{grid-template-columns:160px minmax(0,1fr) 90px}.bin img{width:160px}
+}
+@media (max-width:820px){
+  :root{--pad:20px}
+  body{font-size:16.5px}
+  .tcode{display:none}
+  .nav .wrap{height:56px}
+  .brand span{font-size:17px}
+  .hero{padding-top:56px;min-height:0}
+  .hero .top{grid-template-columns:1fr;gap:20px;padding-top:16px;padding-bottom:28px}
+  .monitor{order:-1;justify-self:stretch;width:100%}
+  .monitor .hd{padding-bottom:6px}
+  .monitor .scr{aspect-ratio:auto;height:min(29svh,260px)}
+  body.v-end .monitor .scr{height:min(54svh,500px);aspect-ratio:9/16;margin:0 auto;max-width:100%}
+  body.v-end .monitor .hd{justify-content:center;gap:18px}
+  .monitor video{object-position:center 38%}
+  .hero .meta{margin-bottom:12px}
+  h1.disp{font-size:clamp(44px,12.4vw,58px)}
+  .hero .lead{font-size:17px;margin-top:14px}
+  .hero .act{margin-top:20px}
+  .hero .act .btn{width:100%;justify-content:center}
+  .hero .watch{display:none}
+  .tl{padding:10px 0 12px}
+  .tl .row{grid-template-columns:1fr}
+  .tl .lab{display:none}
+  .clips,.audio{grid-template-columns:repeat(15,minmax(0,1fr))}
+  .clips img:nth-child(n+16),.audio i:nth-child(n+16){display:none}
+  .ph{top:32px}
+  .sec{padding:80px 0}
+  .sec-head{grid-template-columns:1fr;gap:18px;margin-bottom:36px}
+  .sec-head .lead{justify-self:start}
+  h2.disp{font-size:clamp(36px,10.4vw,52px)}
+  .lead{font-size:17.5px}
+  .holds .grid,.story .grid,.mem,.howto .grid,.faq .grid,.guar .grid,.review{grid-template-columns:1fr;gap:36px}
+  .faces{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .anat{display:block}
+  .stage{display:none}
+  .steps .step{min-height:0;padding:36px 0}
+  .step h3{font-size:26px}
+  .step .m{display:block;margin-top:22px}
+  .step .m img{width:100%;border:1px solid var(--line);border-radius:2px}
+  .step .m img+img{margin-top:8px}
+  .step .m video{aspect-ratio:9/16;max-height:70svh;width:auto;margin:0 auto;object-fit:cover;border:1px solid var(--line)}
+  .step .m .rule{margin:0 auto;padding:28px 0;font-size:38px}
+  .anat-end{grid-template-columns:1fr;margin-top:32px}
+  .anat-end .btn{width:100%;justify-content:center}
+  .story .pic{order:-1}
+  .story .pic img{aspect-ratio:16/11}
+  .mem .shot{max-width:none}
+  .mem .shot img{aspect-ratio:4/5}
+  .log li{grid-template-columns:1fr;gap:4px}
+  .ledger div{padding:18px 0}
+  .bin,.bin.feat{grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
+  .bin img,.bin.feat img{width:104px}
+  .bin .n{grid-column:2;text-align:left;margin-top:-6px}
+  .bin h3,.bin.feat h3{font-size:19px}
+  .bin p{font-size:15px}
+  .extras{grid-template-columns:1fr;gap:22px}
+  .mid-cta .btn{width:100%;justify-content:center}
+  .vid{max-width:none;width:min(100%,calc(70svh * 9 / 16));margin:0 auto}
+  .kc{grid-template-columns:1fr}
+  .kc>div{padding:26px 0 6px}
+  .kc>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .offer .box{grid-template-columns:1fr}
+  .offer .l,.offer .r{padding:28px 22px}
+  .offer .r{border-left:0;border-top:1px solid var(--line-2)}
+  .offer .btn{align-self:stretch;justify-content:center}
+  .g1{grid-template-columns:1fr;padding:28px 22px;gap:16px}
+  .g1 .big{font-size:96px}
+  .g2{padding:26px 22px}
+  .final{padding:96px 0 80px}
+  .final .bgimg{width:100%;opacity:.28;-webkit-mask:linear-gradient(180deg,#000,transparent 80%);mask:linear-gradient(180deg,#000,transparent 80%)}
+  .final .act .btn{width:100%;justify-content:center}
+  .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(17,18,21,.97);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s var(--ease)}
+  .mbar.show{transform:none}
+  body.mb .nav .btn{opacity:0;pointer-events:none}
+  .nav .btn{transition:opacity .25s var(--ease)}
+  .mbar .btn{width:100%;justify-content:center;padding:16px}
+  .mbar small{display:block;text-align:center;margin-top:7px;font-size:12px;color:var(--ink-2)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<script>if(new URLSearchParams(location.search).get('v')==='end')document.body.classList.add('v-end')</script>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="AI Virality Creators, back to top">
+      <img src="media/sun-256.png" alt="" width="26" height="26">
+      <span>AI Virality Creators</span>
+    </a>
+    <div class="tcode mono" aria-hidden="true"><i></i><span>ONE_MORE_SUN</span><b id="tc">00:00:00:00</b><span>/ 00:02:22:00</span></div>
+    <a class="btn btn-sm join" href="https://www.skool.com/cloneai-the-ecosystem-4958/about">Start free <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap top">
+    <div>
+      <h1 class="disp h-all">You watched it. <span class="y">Now see how it was made.</span></h1>
+      <h1 class="disp h-end">Here's how it ends. <span class="y">Then see how it was made.</span></h1>
+      <p class="lead">Get the full breakdown of One More Sun, shot by shot, and step-by-step lessons to make a film of your own. No technical skills needed.</p>
+      <div class="act">
+        <a class="btn join" href="https://www.skool.com/cloneai-the-ecosystem-4958/about">Start my 7 free days <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="watch" type="button" data-film><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Watch the film again · 2:22</button>
+      </div>
+      <p class="terms">Free for 7 days (Skool may ask for a card), then <b>$39/month</b> until you cancel. <b>30-day money-back guarantee</b>, no questions asked.</p>
+    </div>
+    <div class="monitor">
+      <div class="hd mono"><span>SHOT 08 / 33</span><span>1.6M VIEWS ON INSTAGRAM</span></div>
+      <div class="scr" style="background-image:url(media/hero-poster.jpg)">
+        <video src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A clip from One More Sun: a girl brings Death her crayon drawing of the sun"></video>
+        <button class="play" type="button" data-film><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Watch with sound · 2:22</button>
+      </div>
+    </div>
+  </div>
+  <div class="tl" aria-hidden="true">
+    <div class="wrap">
+      <div class="hd mono"><span>V1 · 33 SHOTS · 2:22</span><span>A1 · 3 SPOKEN WORDS</span></div>
+      <div class="row"><span class="lab mono">V1</span><div class="clips" id="clips"></div></div>
+      <div class="row"><span class="lab mono">A1</span><div class="audio" id="audio"></div></div>
+    </div>
+    <div class="ph" id="ph"></div>
+  </div>
+</section>
+
+<div class="ruler" aria-hidden="true"><div class="wrap mono"><span>00:00:15</span><span>SCENE 1 · THE DOOR</span></div></div>
+
+<section class="sec holds">
+  <div class="wrap grid">
+    <div>
+      <h2 class="disp">Most AI videos fall apart after one shot. <span class="y">This one holds for 33.</span></h2>
+      <div class="body" style="margin-top:30px">
+        <p>You've seen AI videos that look great and mean nothing. The face changes between shots. You forget the story by the next scroll.</p>
+        <p>One More Sun keeps a mother, a daughter and Death the same in every shot, with only three spoken words. <b>We planned each shot before we generated it.</b></p>
+        <p>You may also have seen AI courses that promise money and show other people's results. This page shows how one real film was made, what it cost in credits, and the method behind it.</p>
+      </div>
+    </div>
+    <div>
+      <div class="faces">
+        <figure><img src="media/frames/f03.webp" alt="The little girl holds up her drawing of the sun" loading="lazy"><figcaption class="mono">00:10</figcaption></figure>
+        <figure><img src="media/frames/f05.webp" alt="The girl gives Death the drawing at the door" loading="lazy"><figcaption class="mono">00:20</figcaption></figure>
+        <figure><img src="media/frames/f13.webp" alt="Years later, the mother at her daughter's graduation" loading="lazy"><figcaption class="mono">01:00</figcaption></figure>
+        <figure><img src="media/frames/f16.webp" alt="The daughter, grown, with her own newborn" loading="lazy"><figcaption class="mono">01:15</figcaption></figure>
+        <figure><img src="media/frames/f24.webp" alt="The mother, now old, holding a new drawing" loading="lazy"><figcaption class="mono">01:55</figcaption></figure>
+        <figure><img src="media/frames/f26.webp" alt="Death waits at the door in the snow" loading="lazy"><figcaption class="mono">02:05</figcaption></figure>
+      </div>
+      <p class="faces-note">The same faces from the first shot to the last.</p>
+      <dl class="spec">
+        <div><dt>Shots</dt><dd>33</dd></div>
+        <div><dt>Spoken words</dt><dd>3</dd></div>
+        <div><dt>Storyboard frames, planned before any video</dt><dd>63</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<div class="ruler" aria-hidden="true"><div class="wrap mono"><span>00:00:20</span><span>SCENE 1 · SHOT 08</span></div></div>
+
+<section class="sec" id="anatomy">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="disp">One scene, <span class="y">taken apart.</span></h2>
+      <p class="lead">The girl gives Death her drawing. Here are the five parts behind those few seconds, in the order we made them.</p>
+    </div>
+    <div class="anat">
+      <div class="steps">
+        <article class="step on" data-s="1">
+          <div class="mk mono"><b>M1</b><span>The idea</span></div>
+          <h3>One sentence that every shot obeys.</h3>
+          <p>Before any image, the whole film was one rule: a child's crayon sun buys one more day. Then a script you can follow on mute, one line of action per shot.</p>
+          <blockquote>"The girl slips under the woman's arm, looks up at the figure without fear and lays her paper on its palm."</blockquote>
+          <div class="m"><p class="rule">"One crayon sun buys one more day."</p></div>
+        </article>
+        <article class="step" data-s="2">
+          <div class="mk mono"><b>M2</b><span>The characters</span></div>
+          <h3>Every face stays the same, shot after shot.</h3>
+          <p>Death was designed first: face, hands, body, four emotions. Then one sheet for every person at every age. Every later image is built from these, which is why the girl at the door is the same girl at the bedside.</p>
+          <div class="m"><img src="media/death-sheet.webp" alt="Character sheet of Death from One More Sun" loading="lazy"><img src="media/girl-sheet.webp" alt="Character sheet of the six-year-old girl" loading="lazy"></div>
+        </article>
+        <article class="step" data-s="3">
+          <div class="mk mono"><b>M3</b><span>The storyboard</span></div>
+          <h3>The whole film is planned before any video.</h3>
+          <p>63 storyboard frames, each one checked at full size next to its references. Small problems were fixed for free. Credits were spent only once a frame was right.</p>
+          <div class="m"><img src="media/storyboard.webp" alt="Storyboard frame: the girl holds up her drawing to Death at the door" loading="lazy"></div>
+        </article>
+        <article class="step" data-s="4">
+          <div class="mk mono"><b>M4</b><span>The prompt</span></div>
+          <h3>Every reference gets one job.</h3>
+          <p>The place, Death, the mother, the girl, the drawing: each image is named and told what to give and what to leave out. Every prompt from the film is in the breakdown, ready to copy.</p>
+          <div class="m"><div class="code"><div class="bar"><span>Storyboard prompt · S5A</span></div><span class="k">IMAGE 4</span> = the GIRL, six, bald.
+<span class="k">IMAGE 5</span> = OBJECT: the girl's sun drawing.
+
+<span class="k">FRAME:</span> Medium shot at the girl's eye level. Death is completely OUTSIDE the door frame. She holds the sun drawing in both hands and looks straight up at him, curious and not afraid.</div></div>
+        </article>
+        <article class="step" data-s="5">
+          <div class="mk mono"><b>M5</b><span>The shot</span></div>
+          <h3>Video comes last.</h3>
+          <p>15 video clips, grouped by place, 4 to 18 seconds each. Storyboard and video together cost 654 Higgsfield credits. The images came with plans we already paid for.</p>
+          <div class="m"><video data-src="media/shot.mp4" poster="media/shot-poster.jpg" muted loop playsinline preload="none" aria-label="The finished shot: the girl hands Death her drawing"></video></div>
+        </article>
+      </div>
+      <div class="stage">
+        <div class="hd mono"><span id="stage-label"><b>M1</b> · THE IDEA</span><span>PROGRAM</span></div>
+        <div class="frame">
+          <div class="layer on" data-l="1"><p class="rule">"One crayon sun buys one more day."<small>The rule of the film</small></p></div>
+          <div class="layer" data-l="2"><div class="sheets"><img src="media/death-sheet.webp" alt="Character sheet for Death" loading="lazy"><img src="media/girl-sheet.webp" alt="Character sheet for the girl" loading="lazy"></div></div>
+          <div class="layer" data-l="3"><img src="media/storyboard.webp" alt="Storyboard frames of the scene" loading="lazy"></div>
+          <div class="layer" data-l="4"><div class="code"><div class="bar"><span>Storyboard prompt · S5A</span><span>Nano Banana</span></div><span class="k">IMAGE 4</span> = the GIRL, six, bald.
+<span class="k">IMAGE 5</span> = OBJECT: the girl's sun drawing.
+
+<span class="k">FRAME:</span> Medium shot at the girl's eye level, during the same deep blue NIGHT. Death is completely OUTSIDE the door frame, on the RIGHT. He bends down and looks gently at the girl. She holds the sun drawing in both hands and looks straight up at him, curious and not afraid.
+
+<span class="c">Nobody touches Death. Bright yellow only on the sun drawing.</span></div></div>
+          <div class="layer full" data-l="5"><video data-src="media/shot.mp4" poster="media/shot-poster.jpg" muted loop playsinline preload="none"></video></div>
+        </div>
+      </div>
+    </div>
+    <div class="anat-end">
+      <p>Our films get taken apart like this inside the community, prompts included. The full Director's Book of One More Sun is already in there.</p>
+      <div>
+        <a class="btn join" href="https://www.skool.com/cloneai-the-ecosystem-4958/about">Start my 7 free days <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="terms" style="margin-top:12px">Free 7 days, then $39/month until you cancel · 30-day money-back</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ruler" aria-hidden="true"><div class="wrap mono"><span>00:01:00</span><span>SCENE 4 · YEARS LATER</span></div></div>
+
+<section class="sec story">
+  <div class="wrap grid">
+    <div>
+      <h2 class="disp">I didn't start <span class="y">here either.</span></h2>
+      <div class="body">
+        <p>My first AI films fell apart in the middle. The face in shot one wasn't the face in shot four, and every new try cost more credits.</p>
+        <p>More prompts didn't fix it. What fixed it: one approved image of each character, and every other frame built from that one. A storyboard before any video. One rule for the whole story.</p>
+        <p>That's the method behind One More Sun. It's what I teach inside AI Virality Creators, in the same order, one step at a time. <b>I answer members' questions and review their homework myself.</b></p>
+      </div>
+      <div class="sign"><img src="media/sun-256.png" alt=""><span><b>Lexu</b>Clone Creatives · @clone.creatives</span></div>
+    </div>
+    <div class="pic">
+      <img src="media/frames/f20.webp" alt="Close-up of the crayon sun drawing from One More Sun" loading="lazy">
+      <span class="tag mono">THE DRAWING</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec members">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="disp">What members <span class="y">are making.</span></h2>
+      <p class="lead">Real posts from inside the community, shared with permission.</p>
+    </div>
+    <div class="mem">
+      <div class="shot">
+        <img src="media/ruben-ad.webp" alt="A frame from Ruben's AI ad for an assisted-living business" loading="lazy">
+        <span class="tag mono">RUBEN'S AD · 22 NOV</span>
+      </div>
+      <div>
+        <div class="who"><b>Ruben Lozoya</b><span class="mono">MEMBER SINCE NOV 2026</span></div>
+        <ul class="log">
+          <li><span class="d mono">13 NOV</span><div><q>I've always dreaded shooting content. I hope to be my first success story.</q><p>His first post in the group.</p></div></li>
+          <li><span class="d mono">14 NOV</span><div><p>Posts a 50-second AI ad he made for a client.</p><p>His client's reaction: <b style="color:var(--ink)">"It made me want to click!"</b></p></div></li>
+          <li><span class="d mono">22 NOV</span><div><p>Shares an AI UGC ad for an assisted-living business, and asks for feedback on what to fix next.</p></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="review">
+      <div>
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></div>
+        <p class="mono" style="margin-top:12px;color:var(--ink-3)">1 REVIEW ON SKOOL · 5 STARS</p>
+      </div>
+      <div>
+        <blockquote>"I like that this community offers more than just information!"</blockquote>
+        <cite class="mono">MONIKA K. · NOV 2026</cite>
+      </div>
+    </div>
+    <p class="ledger mono"><b>1.6M</b> views on One More Sun (Instagram, Dec 2026) <i>·</i> <b>128</b> creators inside <i>·</i> <b>654</b> Higgsfield credits for the film</p>
+  </div>
+</section>
+
+<div class="ruler" aria-hidden="true"><div class="wrap mono"><span>00:01:30</span><span>SCENE 5 · THE CLASSROOM</span></div></div>
+
+<section class="sec" id="inside">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="disp">From your first character <span class="y">to your first film.</span></h2>
+      <p class="lead">Short lessons with every click on screen. Start at zero, or jump straight to films.</p>
+    </div>
+    <div class="bins">
+      <div class="bin feat">
+        <div class="imgw"><img src="media/covers/c5.webp" alt="Video Breakdowns course cover" loading="lazy"></div>
+        <div><h3>Video Breakdowns</h3><p>How One More Sun and our other films were made, step by step, with the prompts ready to copy.</p><span class="pill mono">INCLUDES THE ONE MORE SUN DIRECTOR'S BOOK</span></div>
+        <span class="n mono">31 lessons</span>
+      </div>
+      <div class="bin"><div class="imgw"><img src="media/covers/c0.webp" alt="Start Here course cover" loading="lazy"></div><div><h3>Start Here: your first 30 days</h3><p>Your path, your tools and what they cost, and the loop you'll repeat for every video.</p></div><span class="n mono">9 lessons</span></div>
+      <div class="bin"><div class="imgw"><img src="media/covers/c1.webp" alt="Think Like a Director course cover" loading="lazy"></div><div><h3>Think Like a Director</h3><p>Shots, scripts and storyboards, planned before you generate anything.</p></div><span class="n mono">12 lessons</span></div>
+      <div class="bin"><div class="imgw"><img src="media/covers/c2.webp" alt="Hyperreal AI Characters course cover" loading="lazy"></div><div><h3>AI Characters</h3><p>A character people remember, on one sheet you reuse in every video.</p></div><span class="n mono">11 lessons</span></div>
+      <div class="bin"><div class="imgw"><img src="media/covers/c3.webp" alt="One Face, Any Scene course cover" loading="lazy"></div><div><h3>One Face, Any Scene</h3><p>The same character in every shot and every place. Your first post on day 7.</p></div><span class="n mono">9 lessons</span></div>
+      <div class="bin"><div class="imgw"><img src="media/covers/c4.webp" alt="AI Films and Story Series course cover" loading="lazy"></div><div><h3>AI Films &amp; Story Series</h3><p>One clear story, shots planned like a director, pictures that match.</p></div><span class="n mono">19 lessons</span></div>
+    </div>
+    <div class="extras">
+      <div><h3>Tool Radar</h3><p>Which tool for which job, and what it really costs. Kept up to date as tools change.</p></div>
+      <div><h3>Feedback on your work</h3><p>Post your shot or your cut. I answer questions and review homework myself.</p></div>
+      <div><h3>New breakdowns</h3><p>New films get their breakdown inside, prompts included.</p></div>
+    </div>
+    <div class="mid-cta">
+      <a class="btn join" href="https://www.skool.com/cloneai-the-ecosystem-4958/about">Start my 7 free days <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="terms">Free for 7 days, then $39/month until you cancel. 30-day money-back guarantee.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec howto" style="background:var(--panel)">
+  <div class="wrap grid">
+    <div class="vid" style="background-image:url(media/howto-poster.jpg)">
+      <video id="howto" src="media/howto.mp4" poster="media/howto-poster.jpg" playsinline preload="none" aria-label="How One More Sun was made, in 30 seconds"></video>
+      <button class="big" type="button" aria-label="Play the 30-second video"><svg viewBox="0 0 12 14" fill="currentColor"><path d="M0 0l12 7-12 7z"/></svg></button>
+    </div>
+    <div>
+      <h2 class="disp">The whole film <span class="y">in 30 seconds.</span></h2>
+      <p class="lead" style="margin-top:22px">It's the same order you'll follow inside, one short lesson at a time.</p>
+      <ol class="steps5">
+        <li><span class="mono">M1</span>The story, in one sentence</li>
+        <li><span class="mono">M2</span>The characters, on one sheet each</li>
+        <li><span class="mono">M3</span>The storyboard, before any video</li>
+        <li><span class="mono">M4</span>The prompts, one job per reference</li>
+        <li><span class="mono">M5</span>The shots, then the edit</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="ruler" aria-hidden="true"><div class="wrap mono"><span>00:01:50</span><span>SCENE 6 · FINAL CUT</span></div></div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="disp">Keep it, <span class="y">or cut it.</span></h2>
+      <p class="lead">Made for people who want to tell stories. Here's how to tell if that's you.</p>
+    </div>
+    <div class="kc">
+      <div class="keep">
+        <div class="t"><i></i><b>Keep it if</b></div>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#F6C915" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>You loved this film and want to make one of your own.</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#F6C915" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>You'd like your clips to add up to a story.</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#F6C915" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>You want one clear path, not forty tabs of tutorials.</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#F6C915" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>You're starting from zero. Setup is shown click by click.</li>
+        </ul>
+      </div>
+      <div class="cut">
+        <div class="t"><i></i><b>Cut it if</b></div>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 5.5l9 9m0-9l-9 9" stroke="#EE8A79" stroke-width="2" stroke-linecap="round"/></svg>You want a trick for views without a story behind it.</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 5.5l9 9m0-9l-9 9" stroke="#EE8A79" stroke-width="2" stroke-linecap="round"/></svg>You want someone to promise you'll go viral or make money. We won't.</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 5.5l9 9m0-9l-9 9" stroke="#EE8A79" stroke-width="2" stroke-linecap="round"/></svg>You don't want to pay for any AI tools. The good ones cost money.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec offer" id="offer" style="padding-top:0">
+  <div class="wrap">
+    <div class="box">
+      <div class="l">
+        <h2 class="disp">Start free. <span class="y">Stay if it's for you.</span></h2>
+        <ul class="stack">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#F6C915" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>The One More Sun breakdown:</b> every prompt, sheet, storyboard frame and clip</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#F6C915" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Video Breakdowns</b> of every video on our page, prompts ready to copy</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#F6C915" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>The path:</b> Start Here, Think Like a Director, AI Characters, One Face Any Scene, AI Films &amp; Story Series</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#F6C915" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Tool Radar:</b> which tool for which job, and what it costs</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#F6C915" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>The community:</b> feedback on your work, and answers from me</span></li>
+        </ul>
+      </div>
+      <div class="r">
+        <p class="free">Free <span class="y">for 7 days.</span></p>
+        <p class="then">Then <b>$39/month</b>, billed monthly until you cancel.</p>
+        <a class="btn join" href="https://www.skool.com/cloneai-the-ecosystem-4958/about">Start my 7 free days <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="fine">Skool may ask for a card to start the trial. Cancel in your Skool settings before the trial ends and you pay nothing. <b style="color:var(--ink)">30-day money-back guarantee</b>, no questions asked.</p>
+        <p class="tools">AI tools like Higgsfield are paid separately. Tool Radar shows what they cost and how to spend less.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec guar" id="guarantee" style="padding-top:0">
+  <div class="wrap grid">
+    <div class="g1">
+      <div class="big">30<small>DAYS</small></div>
+      <div>
+        <h3>Your money back, no questions asked.</h3>
+        <p>Try everything free for 7 days. If you stay and decide within <b style="color:var(--ink)">30 days of your first payment</b> that it isn't for you, message me and I'll refund you. I won't ask why.</p>
+        <p>This comes on top of your legal rights as a buyer, including the right to withdraw where it applies.</p>
+        <div class="sign"><img src="media/sun-256.png" alt=""><span><b>Lexu</b>Clone Creatives</span></div>
+      </div>
+    </div>
+    <div class="g2">
+      <h3>A second guarantee, for people who do the work</h3>
+      <ol>
+        <li>Follow the lessons and post at least 15 reels in one format of your choice within 30 days of your first payment.</li>
+        <li>If none of them reaches at least 10,000 views and at least ten times your own average, send me the links by DM between day 31 and day 37.</li>
+        <li>I'll refund your first month's $39.</li>
+      </ol>
+      <p>This is a refund condition, not a promise of views. Results vary from person to person.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" style="background:var(--panel)">
+  <div class="wrap grid">
+    <h2 class="disp">Before you <span class="y">start.</span></h2>
+    <div>
+      <details><summary>Do I need to be technical?<i></i></summary><p>No. Start Here and the Setup Lab show every click on screen. If you can write a sentence and upload a picture, you can follow the lessons.</p></details>
+      <details><summary>How much do the AI tools cost?<i></i></summary><p>They're separate from the community. If you go all in, our own estimate is roughly $90 to $100 a month for tools: an AI assistant, a Higgsfield plan, and a little extra for credits or voices. You can start for less. Prices change; Tool Radar shows the cheapest way to get each result.</p></details>
+      <details><summary>How much time does it take?<i></i></summary><p>Lessons are short. The path gets you to your first post with your own character on day 7. A film like One More Sun takes longer, and the breakdown shows every step of it.</p></details>
+      <details><summary>What happens after the 7 free days?<i></i></summary><p>If you stay, you're billed $39 a month until you cancel. If you cancel in your Skool settings before the trial ends, you pay nothing. After your first payment, the 30-day money-back guarantee still covers you.</p></details>
+      <details><summary>Can I learn this free on YouTube?<i></i></summary><p>Some of it, yes. What you won't find there is the whole order of steps in one place, the full breakdowns with every prompt and the credit cost, and feedback on your own cut.</p></details>
+      <details><summary>Is it only about films?<i></i></summary><p>No. Inside you'll also find characters, story series, short ads and reels. If you came for films, start with AI Films &amp; Story Series and the One More Sun breakdown.</p></details>
+      <details><summary>Will I go viral or make money?<i></i></summary><p>I can't promise either. Views and income depend on you, your story and your market. What I can promise is the method, the breakdowns and honest feedback, plus the two guarantees above.</p></details>
+      <details><summary>Is the community active?<i></i></summary><p>It's 128 creators (Dec 2026), small enough that I read the posts and answer them myself. Members post their first clips, their characters and their ads, and ask for feedback on them.</p></details>
+      <details><summary>Is One More Sun really made with AI?<i></i></summary><p>Yes. The images, video, voices and sound effects were made with AI tools, on top of real recordings and an original song. The story, the choices and the edit are ours. The full list of tools is in the breakdown.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="bgimg" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="disp">Your first film starts <span class="y">with one sentence.</span></h2>
+    <p class="lead">Write it inside. We'll take it from there, one shot at a time.</p>
+    <div class="act">
+      <a class="btn join" href="https://www.skool.com/cloneai-the-ecosystem-4958/about">Start my 7 free days <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <p class="terms">Free for 7 days (Skool may ask for a card), then <b>$39/month</b> until you cancel. <b>30-day money-back guarantee</b>, no questions asked.</p>
+    <p class="ps"><b>P.S.</b> You don't have to decide today whether you'll stay. Start the 7 free days, open the One More Sun breakdown, and if it isn't for you, cancel before the trial ends and pay nothing.</p>
+    <p class="fade mono" aria-hidden="true">FADE OUT.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Clone Creatives · AI Virality Creators is a community on Skool</span>
+    <span>Films and images on this page are AI-generated · <a href="privacy.html">Privacy</a> · <button class="lk" type="button" id="ccopen">Privacy choices</button> · Questions: DM <a href="https://www.instagram.com/clone.creatives/" rel="noopener">@clone.creatives</a></span>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn join" href="https://www.skool.com/cloneai-the-ecosystem-4958/about">Start my 7 free days <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <small>7 days free, then $39/mo · 30-day money-back</small>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="One More Sun, the full film">
+  <button class="x" type="button" aria-label="Close the film"><svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <video id="filmv" controls playsinline preload="none" poster="media/film-poster.jpg"></video>
+  <div class="endc" id="endc">
+    <img src="media/sun-256.png" alt="">
+    <b>Now see how it was made.</b>
+    <a class="btn join" href="https://www.skool.com/cloneai-the-ecosystem-4958/about">Start my 7 free days</a>
+    <small>Free for 7 days, then $39/month until you cancel. 30-day money-back guarantee.</small>
+    <button type="button" id="again">Watch it again</button>
+  </div>
+</div>
+
+<div class="cc" id="cc" role="region" aria-label="Privacy choice">
+  <p>Can we use the Meta pixel to see if our ads work? It sets cookies and tells Meta that you visited. <a href="privacy.html">Privacy</a></p>
+  <div><button type="button" id="ccno">No thanks</button><button type="button" id="ccyes">Allow</button></div>
+</div>
+
+<script>
+/* Meta pixel. Europe + UK: only after "Allow". Elsewhere: on, unless the browser asks not to be tracked or the visitor says no.
+   InitiateCheckout = a click through to the Skool join page. It is NOT a trial; Skool is the only place that knows about trials. */
+(function(){
+  var ID='1003951092009071', KEY='aivc_ads', cc=document.getElementById('cc'), on=false, queue=[];
+  var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+  var ask=!tz||/^(Europe\/|Atlantic\/(Azores|Canary|Faroe|Faeroe|Madeira|Reykjavik|Jan_Mayen)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|Arctic\/|America\/(Cayenne|Guadeloupe|Martinique|Marigot)|Indian\/(Reunion|Mayotte)|GB$|Eire$|UTC$)/.test(tz);
+  function saved(v){ try{ if(v===undefined) return localStorage.getItem(KEY); localStorage.setItem(KEY,v); }catch(e){ return null; } }
+  function load(){
+    if(on) return; on=true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('set','autoConfig',false,ID); fbq('init',ID); fbq('track','PageView');
+    queue.splice(0).forEach(function(q){ window.track.apply(null,q); });
+  }
+  window.track=function(name,data,std){ if(!on){ queue.push([name,data,std]); return; } if(saved()==='no') return; fbq(std?'track':'trackCustom',name,data||{}); };
+  var gpc=navigator.globalPrivacyControl===true, s=saved();
+  if(s==='yes'||(s!=='no'&&!ask&&!gpc)) load(); else if(s!=='no'&&!gpc) cc.classList.add('show');
+  document.getElementById('ccyes').onclick=function(){ saved('yes'); cc.classList.remove('show'); if(on&&window.fbq) fbq('consent','grant'); load(); };
+  document.getElementById('ccno').onclick=function(){ saved('no'); cc.classList.remove('show'); queue=[]; if(window.fbq) fbq('consent','revoke'); };
+  document.getElementById('ccopen').onclick=function(){ cc.classList.add('show'); };
+  document.querySelectorAll('a.join').forEach(function(a){ a.addEventListener('click',function(){ track('InitiateCheckout',{content_name:'Skool join page',content_category:document.body.classList.contains('v-end')?'ending':'how it was made'},true); }); });
+})();
+</script>
+<script>
+(function(){
+  // every button → Skool join (About) page, with this page's utm_* passed through
+  var JOIN='https://www.skool.com/cloneai-the-ecosystem-4958/about';
+  var q=new URLSearchParams(location.search), out=new URLSearchParams();
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(q.get(k)) out.set(k,q.get(k)); });
+  if(!out.get('utm_source')) out.set('utm_source','landing');
+  if(!out.get('utm_campaign')) out.set('utm_campaign','oms_landing');
+  document.querySelectorAll('a.join').forEach(function(a,i){
+    var p=new URLSearchParams(out); if(!p.get('utm_content')) p.set('utm_content','btn'+(i+1));
+    a.href=JOIN+'?'+p.toString();
+  });
+
+  // ?v=end (ad B, cut at 0:48): the monitor plays the rest of the film at once, from 0:47
+  if(q.get('v')==='end'){
+    var hv=document.querySelector('.monitor video'), hd=document.querySelectorAll('.monitor .hd span');
+    hd[0].textContent='ENDING · 0:47–2:22'; hd[1].textContent='1.6M VIEWS';
+    hv.removeAttribute('loop'); hv.setAttribute('aria-label','The ending of One More Sun, from 0:47');
+    hv.poster='media/end-poster-v2.jpg'; hv.src='media/ending.mp4';
+    hv.addEventListener('error',function(){ if(!hv.dataset.retry){ hv.dataset.retry=1; hv.load(); } });
+    hv.addEventListener('ended',function(){ hv.currentTime=0; hv.play(); });
+    document.querySelectorAll('.hero [data-film]').forEach(function(b){ b.setAttribute('data-t','47'); });
+    var pb=document.querySelector('.monitor .play'); pb.lastChild.textContent='Watch the ending with sound';
+    var w=document.querySelector('.hero .watch'); w.lastChild.textContent='Watch the ending with sound · 1:34';
+  }
+
+  // hero timeline: 30 frames of the film + the audio track (red = the 3 spoken words)
+  var clips=document.getElementById('clips'), audio=document.getElementById('audio'), ph=document.getElementById('ph');
+  for(var i=1;i<=30;i++){
+    var im=new Image(); im.src='media/frames/f'+(i<10?'0':'')+i+'-s.webp'; im.alt=''; im.decoding='async'; im.style.animationDelay=(200+i*28)+'ms'; clips.appendChild(im);
+    var b=document.createElement('i'); if(i===2||i===12||i===23) b.className='w'; audio.appendChild(b);
+  }
+  var imgs=clips.children, cur=-1, ready=false, START=4;
+  function setShot(k){
+    if(k===cur) return; cur=k;
+    for(var j=0;j<imgs.length;j++) imgs[j].classList.toggle('on',j===k);
+    var r=imgs[k].getBoundingClientRect(), tr=ph.parentNode.getBoundingClientRect();
+    ph.style.left=(r.left-tr.left+r.width/2-1)+'px';
+  }
+  setTimeout(function(){ ready=true; onScroll(); },900);
+
+  // nav timecode: the page is 2:22 long, and the playhead walks the strip with it
+  var tc=document.getElementById('tc'), mbar=document.getElementById('mbar'), hero=document.querySelector('.hero');
+  function pad(n){return (n<10?'0':'')+n;}
+  function onScroll(){
+    var y=window.scrollY, max=document.documentElement.scrollHeight-innerHeight, p=max>0?Math.min(1,y/max):0;
+    var t=p*142, s=Math.floor(t), f=Math.floor((t-s)*24);
+    tc.textContent='00:'+pad(Math.floor(s/60))+':'+pad(s%60)+':'+pad(f);
+    if(ready){ var visible=matchMedia('(max-width:820px)').matches?15:imgs.length; setShot(Math.min(visible-1,Math.max(START,START+Math.round(p*(visible-1-START))))); }
+    var past=y>hero.offsetHeight*0.7, nearEnd=(innerHeight+y)>(document.documentElement.scrollHeight-520);
+    var sh=past&&!nearEnd; mbar.classList.toggle('show',sh); document.body.classList.toggle('mb',sh);
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){ var k=cur; cur=-1; if(k>=0) setShot(k); });
+  onScroll();
+
+  // lazy videos (mobile, inline in the steps)
+  function loadV(v){ if(v.dataset.src && !v.getAttribute('src')){ v.src=v.dataset.src; } }
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(RM) document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause();});
+  var vio=new IntersectionObserver(function(es){es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ loadV(v); if(RM) return; var p=v.play(); if(p) p.catch(function(){}); } else { v.pause(); } });},{rootMargin:'200px'});
+  document.querySelectorAll('.step .m video').forEach(function(v){vio.observe(v);});
+
+  // anatomy: the program monitor follows the marker in the middle of the screen
+  var layers=document.querySelectorAll('.stage .layer'), steps=document.querySelectorAll('.step'), lab=document.getElementById('stage-label');
+  var names={1:'THE IDEA',2:'THE CHARACTERS',3:'THE STORYBOARD',4:'THE PROMPT',5:'THE SHOT'};
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){ if(!e.isIntersecting) return; var n=e.target.dataset.s;
+    steps.forEach(function(s){s.classList.toggle('on',s===e.target);});
+    lab.innerHTML='<b>M'+n+'</b> · '+names[n];
+    layers.forEach(function(l){ var on=l.dataset.l===n; l.classList.toggle('on',on); var v=l.querySelector('video'); if(v){ if(on){loadV(v); var p=RM?null:v.play(); if(p)p.catch(function(){});} else v.pause(); } });
+  });},{rootMargin:'-45% 0px -45% 0px'});
+  if(matchMedia('(min-width:821px)').matches) steps.forEach(function(s){sio.observe(s);});
+
+  // 30-second video
+  var hv=document.getElementById('howto'), big=document.querySelector('.vid .big');
+  big.addEventListener('click',function(){ hv.controls=true; hv.play(); big.style.display='none'; });
+
+  // full film
+  var modal=document.getElementById('modal'), endc=document.getElementById('endc'), fv=document.getElementById('filmv'), opener=null;
+  document.querySelectorAll('[data-film]').forEach(function(b){ b.addEventListener('click',function(){ opener=b; if(!fv.getAttribute('src')) fv.src='media/film-v2.mp4'; endc.classList.remove('show'); track('FilmPlay'); modal.classList.add('open'); document.querySelectorAll('main,.nav,footer,#mbar').forEach(function(el){el.inert=true}); fv.currentTime=+(b.getAttribute('data-t')||0); fv.play(); modal.querySelector('.x').focus(); }); });
+  function close(){ modal.classList.remove('open'); document.querySelectorAll('main,.nav,footer,#mbar').forEach(function(el){el.inert=false}); fv.pause(); if(opener) opener.focus(); }
+  fv.addEventListener('ended',function(){ if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen(); if(fv.webkitExitFullscreen) try{fv.webkitExitFullscreen()}catch(e){} endc.classList.add('show'); track('FilmEnd'); });
+  document.getElementById('again').addEventListener('click',function(){ endc.classList.remove('show'); fv.currentTime=0; fv.play(); });
+  modal.querySelector('.x').addEventListener('click',close);
+  modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) close(); });
+})();
+</script>
+</body>
+</html>
