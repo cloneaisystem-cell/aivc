@@ -411,6 +411,13 @@ footer a{color:var(--ink-2)}
   .mbar .btn{width:100%;justify-content:center;padding:16px}
   .mbar small{display:block;text-align:center;margin-top:7px;font-size:12px;color:var(--ink-2)}
 }
+/* ad B (?v=end): the ending is the promise, so "watch" is the main button and the trial is second */
+body.v-end .hero .watch{display:inline-flex;order:-1;background:var(--sun);color:var(--sun-ink);font:700 18px/1 Archivo,sans-serif;padding:19px 26px;border-radius:var(--r);text-decoration:none;white-space:nowrap}
+body.v-end .hero .watch svg{color:var(--sun-ink)}
+body.v-end .hero .act .btn.join{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+body.v-end .hero .act .btn.join:hover{box-shadow:inset 0 0 0 1px var(--sun)}
+@media (max-width:820px){body.v-end .hero .watch{width:100%;justify-content:center}}
+.guar .grid{grid-template-columns:minmax(0,1fr)!important;max-width:820px}
 </style>
 </head>
 <body>
@@ -443,7 +450,7 @@ footer a{color:var(--ink-2)}
       <p class="terms">Free for 7 days (Skool may ask for a card), then <b>$39/month</b> until you cancel. <b>30-day money-back guarantee</b>, no questions asked.</p>
     </div>
     <div class="monitor">
-      <div class="hd mono"><span>SHOT 08 / 33</span><span>1.6M VIEWS ON INSTAGRAM</span></div>
+      <div class="hd mono"><span>SHOT 08 / 33</span><span>MADE WITH AI · 1.6M VIEWS</span></div>
       <div class="scr" style="background-image:url(media/hero-poster.jpg)">
         <video src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A clip from One More Sun: a girl brings Death her crayon drawing of the sun"></video>
         <button class="play" type="button" data-film><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Watch with sound · 2:22</button>
@@ -733,15 +740,6 @@ footer a{color:var(--ink-2)}
         <div class="sign"><img src="media/sun-256.png" alt=""><span><b>Lexu</b>Clone Creatives</span></div>
       </div>
     </div>
-    <div class="g2">
-      <h3>A second guarantee, for people who do the work</h3>
-      <ol>
-        <li>Follow the lessons and post at least 15 reels in one format of your choice within 30 days of your first payment.</li>
-        <li>If none of them reaches at least 10,000 views and at least ten times your own average, send me the links by DM between day 31 and day 37.</li>
-        <li>I'll refund your first month's $39.</li>
-      </ol>
-      <p>This is a refund condition, not a promise of views. Results vary from person to person.</p>
-    </div>
   </div>
 </section>
 
@@ -755,7 +753,8 @@ footer a{color:var(--ink-2)}
       <details><summary>What happens after the 7 free days?<i></i></summary><p>If you stay, you're billed $39 a month until you cancel. If you cancel in your Skool settings before the trial ends, you pay nothing. After your first payment, the 30-day money-back guarantee still covers you.</p></details>
       <details><summary>Can I learn this free on YouTube?<i></i></summary><p>Some of it, yes. What you won't find there is the whole order of steps in one place, the full breakdowns with every prompt and the credit cost, and feedback on your own cut.</p></details>
       <details><summary>Is it only about films?<i></i></summary><p>No. Inside you'll also find characters, story series, short ads and reels. If you came for films, start with AI Films &amp; Story Series and the One More Sun breakdown.</p></details>
-      <details><summary>Will I go viral or make money?<i></i></summary><p>I can't promise either. Views and income depend on you, your story and your market. What I can promise is the method, the breakdowns and honest feedback, plus the two guarantees above.</p></details>
+      <details><summary>Is there a second guarantee?<i></i></summary><p>Yes, for people who do the work. Follow the lessons and post at least 15 reels in one format within 30 days of your first payment. If none of them reaches at least 10,000 views and ten times your own average, send me the links by DM between day 31 and day 37 and I'll refund your first month's $39. This is a refund condition, not a promise of views. Results vary from person to person.</p></details>
+      <details><summary>Will I go viral or make money?<i></i></summary><p>I can't promise either. Views and income depend on you, your story and your market. What I can promise is the method, the breakdowns and honest feedback, plus the guarantees on this page.</p></details>
       <details><summary>Is the community active?<i></i></summary><p>It's 128 creators (Dec 2026), small enough that I read the posts and answer them myself. Members post their first clips, their characters and their ads, and ask for feedback on them.</p></details>
       <details><summary>Is One More Sun really made with AI?<i></i></summary><p>Yes. The images, video, voices and sound effects were made with AI tools, on top of real recordings and an original song. The story, the choices and the edit are ours. The full list of tools is in the breakdown.</p></details>
     </div>
@@ -802,7 +801,7 @@ footer a{color:var(--ink-2)}
 </div>
 
 <div class="cc" id="cc" role="region" aria-label="Privacy choice">
-  <p>Can we use the Meta pixel to see if our ads work? It sets cookies and tells Meta that you visited. <a href="privacy.html">Privacy</a></p>
+  <p>Can we use the Meta pixel to measure our ads and show you more of them? It sets cookies and sends Meta your IP address, browser details and that you visited. <a href="privacy.html">Privacy</a></p>
   <div><button type="button" id="ccno">No thanks</button><button type="button" id="ccyes">Allow</button></div>
 </div>
 
@@ -845,14 +844,14 @@ footer a{color:var(--ink-2)}
   // ?v=end (ad B, cut at 0:48): the monitor plays the rest of the film at once, from 0:47
   if(q.get('v')==='end'){
     var hv=document.querySelector('.monitor video'), hd=document.querySelectorAll('.monitor .hd span');
-    hd[0].textContent='ENDING · 1:34'; hd[1].textContent='1.6M VIEWS';
+    hd[0].textContent='ENDING · 1:34'; hd[1].textContent='MADE WITH AI';
     hv.removeAttribute('loop'); hv.setAttribute('aria-label','The ending of One More Sun, from 0:47');
     hv.poster='media/end-poster-v2.jpg'; hv.src='media/ending.mp4';
     hv.addEventListener('error',function(){ if(!hv.dataset.retry){ hv.dataset.retry=1; hv.load(); } });
     hv.addEventListener('ended',function(){ hv.currentTime=0; hv.play(); });
     document.querySelectorAll('.hero [data-film]').forEach(function(b){ b.setAttribute('data-t','47'); });
     var pb=document.querySelector('.monitor .play'); pb.lastChild.textContent='Watch the ending with sound';
-    var w=document.querySelector('.hero .watch'); w.lastChild.textContent='Watch the ending with sound · 1:34';
+    var w=document.querySelector('.hero .watch'); w.lastChild.textContent='Watch the ending · 1:34';
     var scr=hv.parentNode; scr.style.cursor='pointer'; scr.addEventListener('click',function(e){ if(!e.target.closest('.play')) pb.click(); });
   }
 
